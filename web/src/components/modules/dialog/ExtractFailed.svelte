@@ -8,7 +8,9 @@
 	import ButtonComponent from '#components/ui/button/ButtonComponent.svelte';
 	import TextLink from '#components/ui/text/TextLink.svelte';
 	import { copyToClipboard } from '#lib/util/copyToClipboard.ts';
-	import { WarningCircleIcon } from 'phosphor-svelte';
+	import { CaretDownIcon, CaretRightIcon, WarningCircleIcon } from 'phosphor-svelte';
+
+	let logOpen = $state(false);
 
 	let copied = $state(false);
 
@@ -33,27 +35,34 @@
 		<AlertDialogOverlay />
 		<AlertDialogContent>
 			<WarningCircleIcon size="50px" class="text-white" />
-			<AlertDialogTitle>Unsupported Link</AlertDialogTitle>
+			<AlertDialogTitle>Extract Failed</AlertDialogTitle>
 
 			<AlertDialogDescription>
-				Make sure the link you enter is <TextLink
-					href="https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md"
-					>supported by yt-dlp</TextLink
-				>, <TextLink href="https://github.com/Kuredew/grips/issues/new">open an issue</TextLink> if you
-				feel this is a mistake (don't forget to include
-				<button
-					class={copied ? '' : 'cursor-pointer text-white underline'}
-					onclick={() => {
-						if (error) {
-							copied = true;
-							copyToClipboard(error);
+				This issue is mostly caused by cookies and/or links not supported by yt-dlp. See log for
+				details.
+			</AlertDialogDescription>
 
-							setTimeout(() => {
-								copied = false;
-							}, 2000);
-						}
-					}}>{copied ? 'copied' : 'this log'}</button
-				>).
+			<div class="rounded-lg bg-neutral-800 px-2 py-1 text-sm text-white">
+				<button class="flex cursor-pointer items-center gap-2" onclick={() => (logOpen = !logOpen)}
+					>{#if !logOpen}
+						<CaretRightIcon />
+					{:else}
+						<CaretDownIcon />
+					{/if} Show Logs</button
+				>
+				{#if logOpen}
+					<div class="max-h-50 scrollbar-none overflow-y-auto p-2">
+						<code>
+							{error}
+						</code>
+					</div>
+				{/if}
+			</div>
+
+			<AlertDialogDescription>
+				Something went wrong? Tell us in the <TextLink
+					href="https://github.com/Kuredew/grips/issues/new">new issue</TextLink
+				>.
 			</AlertDialogDescription>
 
 			<ButtonComponent variant="primary" class="mt-4 w-full" onclick={() => (error = null)}

@@ -16,7 +16,7 @@
 	import { ArrowUpIcon, MusicNoteIcon, SparkleIcon } from 'phosphor-svelte';
 	import type { InfoResult, MediaInfo } from '#lib/types/api.ts';
 	import type { MediaType } from '#lib/types.ts';
-	import UnsupportedLink from '#components/modules/dialog/UnsupportedLink.svelte';
+	import ExtractFailed from '#components/modules/dialog/ExtractFailed.svelte';
 
 	let focus = $state(false);
 	let mediaType = $derived(inputManager.mediaType.current);
@@ -152,7 +152,7 @@
 	let version = $derived(`v${data.latestChangelog.version}-${data.latestCommitHash}`);
 </script>
 
-<UnsupportedLink bind:error={errorDetail} />
+<ExtractFailed bind:error={errorDetail} />
 
 <ErrorDialog
 	bind:open={offlineDialogOpen}
